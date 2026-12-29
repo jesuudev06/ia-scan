@@ -1,0 +1,25 @@
+# Pruebas técnicas senior .NET
+
+Paquete de pruebas técnicas para aspirantes externos senior (.NET / C#), pensadas para **videollamada de 30–45 min con IA permitida**. El objetivo no es detectar si el aspirante usa IA, sino si la usa **con criterio técnico**: si analiza, verifica, decide y puede defender lo que entrega.
+
+## Propuestas
+
+| Carpeta | Propuesta | Mecánica | Preparación |
+|---|---|---|---|
+| `prueba-senior-dotnet/` | **P1 · Revisión de caso en vivo** | Se comparte una hoja (ticket + logs + PR escrito con IA, con fallas sembradas); el aspirante analiza en voz alta, defiende y responde un twist | Lista (sin repo) |
+| `prueba-requisitos-dotnet/` | **P3 · El requerimiento tal como llega** | Brief real con huecos y contradicciones (sin avisar); el entrevistador hace de dueño de producto y solo responde lo que le preguntan; el aspirante pregunta, construye en un starter .NET y deja supuestos | Lista (incluye starter .NET 8) |
+
+## Qué mide cada una
+
+- **P1:** criterio al revisar output de IA: anclaje en evidencia, detección de fallas, proporcionalidad, verificación y defensa.
+- **P3:** análisis de requisitos: detectar huecos y contradicciones, preguntar a tiempo, decidir y documentar, construir con coherencia y defender.
+
+## Cuidado con este repositorio
+
+Contiene **material solo para evaluadores** (rúbricas, guiones y soluciones de referencia). **No compartas el repositorio completo con aspirantes.** Para cada prueba comparte únicamente lo que indica su README (en P1: `caso/hoja-del-caso.md`; en P3: `caso/brief.md` + `caso/starter/`).
+
+## Cómo empezar
+
+1. Lee el `README.md` de la propuesta que te interese.
+2. Para presentar: `01-diseno-prueba.md` de cada carpeta.
+3. Antes de aplicar: haz un piloto con un colega para calibrar tiempos.
