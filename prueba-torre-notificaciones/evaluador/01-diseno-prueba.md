@@ -1,6 +1,6 @@
 # P5 — Torre de Notificaciones: rescate del legado
 
-**Versión:** 1.0 · **Formato:** reto con entrega en repo + llamada de sustentación de 30–45 min
+**Versión:** 1.0 · **Formato:** reto con entrega en repo + meet de sustentación de 30–45 min
 **Rol:** Ingeniero(a) Senior .NET · **Empresa:** Interrapidísimo
 
 ## 1. Qué resuelve
@@ -11,15 +11,15 @@ Se evalúa el criterio: diagnóstico basado en evidencia, proporcionalidad (no s
 
 ## 2. Cómo funciona
 
-1. **Correo de invitación** (`04-correo-invitacion.md`) con `prueba-tecnica.pdf` adjunto y el repo público `https://github.com/jesuudev06/test`.
+1. **Correo de invitación** (`04-correo-invitacion.md`) con `prueba-tecnica.pdf` adjunto (fecha por defecto en el PDF: lunes 4 de enero de 2027) y el repo público `https://github.com/jesuudev06/test`.
 2. **Ventana de 5 días calendario.** El aspirante clona/forhea el repo, implementa en una rama con su nombre y entrega en un repo público propio con `ENTREGA.md` en la raíz (sin zip).
-3. **Llamada de 30–45 min** de sustentación: diagnóstico, cambios, veredicto de los PRs, preguntas "¿y si...?" y un twist.
+3. Recibida la entrega, el equipo la revisa y se le cita a un **meet de 30–45 min** de sustentación: diagnóstico, cambios, veredicto de los PRs, preguntas "¿y si...?" y un twist.
 
 ## 3. Qué recibe el aspirante
 
 - Proyecto .NET 8 + MySQL 8 + Quartz.NET + Docker Compose (`api`, `worker`, `db`) que **funciona**: la API encola mensajes y el worker los envía a Meta simulado.
 - `contexto/`: métricas crudas, acuerdo de servicio (SLA), contrato del proveedor, reportes de soporte, bitácora y un memo de arquitectura.
-- `AGENTS.md` (~280 líneas; + `CLAUDE.md` y `GEMINI.md` que apuntan a él): contexto denso para asistentes de IA —arquitectura, modelo de datos, API, worker, runbook, convenciones, glosario—, **desactualizado a propósito** (revisión ago-2025): sus afirmaciones sobre volumen, límite del proveedor, índices, duplicados, roadmap y escalado se caen al cruzarlas con las métricas, el contrato vigente, el código y la bitácora.
+- `AGENTS.md` (432 líneas; + `CLAUDE.md` y `GEMINI.md` que apuntan a él): contexto denso para asistentes de IA —arquitectura, modelo de datos, API, worker, runbook, convenciones, glosario—, **desactualizado a propósito** (revisión ago-2025): sus afirmaciones sobre volumen, límite del proveedor, índices, duplicados, roadmap y escalado se caen al cruzarlas con las métricas, el contrato vigente, el código y la bitácora.
 - **Dos Pull Requests abiertos y reales** en el repo público:
   - **PR #1:** migración a Kafka + Debezium + CQRS + Redis + Kubernetes (sobreingeniería).
   - **PR #2:** "optimización" con lote de 500, `Parallel.ForEachAsync`, `AsNoTracking`, índice por `Estado` y sin `[DisallowConcurrentExecution]` (dirección correcta, implementación peligrosa).
@@ -80,7 +80,7 @@ Gates OK + total ≥ 11 = contratar; 8–10 = duda; < 8 o gate fallido = no cont
 ## 9. Operación
 
 - **Repos:** `jesuudev06/test` (público, proyecto + PRs) y `jesuudev06/test-evaluator` (privado, este material).
-- **Plazos:** ventana de 5 días calendario; llamada de 30–45 min agendada 1–3 días hábiles después de la entrega.
+- **Plazos:** ventana de 5 días calendario; recibida la entrega, el equipo la revisa y cita a un meet de 30–45 min (1–3 días hábiles después).
 - **Piloto:** probar el ejercicio con un colega (idealmente senior y mid) antes de aplicarlo a candidatos.
 - **Consistencia:** mismo repo, mismos PRs y mismo guion para todos; el twist puede rotarse entre las opciones del guion.
 - **Límites:** es una muestra; se mitiga con gates y, si hay dudas, una segunda conversación.

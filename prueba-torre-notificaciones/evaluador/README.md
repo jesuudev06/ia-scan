@@ -23,4 +23,4 @@ Material **solo para evaluadores** de la prueba técnica senior .NET. No compart
 
 1. Enviar el correo con `prueba-tecnica.pdf` adjunto.
 2. Ventana de 5 días calendario; el aspirante entrega en repo público propio con `ENTREGA.md` en la raíz.
-3. Llamada de 30–45 min usando `02-guion-defensa.md` y puntuando con `03-rubrica-y-puntuacion.md`.
+3. Recibida la entrega, el equipo la revisa y le cita un meet de 30–45 min usando `02-guion-defensa.md` y puntuando con `03-rubrica-y-puntuacion.md`.

@@ -1,6 +1,6 @@
-# Guion de la llamada de sustentación — P5 (30–45 min)
+# Guion del meet de sustentación — P5 (30–45 min)
 
-## Antes de la llamada
+## Antes del meet
 
 - [ ] Leer `ENTREGA.md` del aspirante y ver su repo (rama, commits, diff).
 - [ ] Revisar a grandes rasgos qué archivos tocó (migraciones, `EnvioMensajesJob`, `appsettings`, tests).
