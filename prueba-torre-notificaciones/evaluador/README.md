@@ -12,7 +12,7 @@ Material **solo para evaluadores** de la prueba técnica senior .NET. No compart
 | `04-correo-invitacion.md` | Correo de invitación (asunto + cuerpo + checklist) |
 | `prueba-tecnica.md` | Fuente del documento de la prueba |
 | `prueba-tecnica.pdf` | PDF para adjuntar al correo (misma copia en el repo público) |
-| `herramientas/generar-pdf-prueba-tecnica.mjs` | Genera `prueba-tecnica.pdf` (evaluador y proyecto) |
+| `herramientas/generar-pdf-prueba-tecnica.mjs` | Genera `prueba-tecnica.pdf` desde `prueba-tecnica.md` (markdown → HTML con estilos → PDF con Edge/Chrome headless; escribe en evaluador y proyecto) |
 
 ## Repos
 
