@@ -136,6 +136,17 @@ En el `init` ya había avisado:
 
 **Recomendación preliminar:** **A** (revisión/corrección en vivo de un borrador hecho con IA) o **B** como base, según cuánto se quiera depender de la IA del candidato. Mañana se decide y se ajustan los archivos de P4 en consecuencia.
 
+### P5 · Torre de Notificaciones — rescate del legado — MATERIALIZADA en `prueba-torre-notificaciones/`
+
+- **Formato híbrido:** correo de invitación + `prueba-tecnica.pdf` adjunto → ventana de 5 días calendario → entrega en repo público propio (rama con su nombre + `ENTREGA.md` en la raíz, sin zip) → llamada de sustentación de 30–45 min (guion + twist).
+- **Proyecto del aspirante:** .NET 8 + MySQL 8 + Quartz.NET + Docker Compose (`db`, `api`, `worker`); `POST /api/mensajes`, `GET /api/mensajes/{id}`, `GET /health`; job Quartz cada 10 s, lote fijo 50 hardcodeado, secuencial (250 ms por envío simulado → 12,5 s por corrida ≈ 4 msg/s), sin índice compuesto, sin reclamación segura de filas, sin reintentos; `SimulatedMetaWhatsAppClient` (200–300 ms, 3 % fallos, límite 20/s → `MetaRateLimitException`). Semilla local de 50.000 filas.
+- **Contexto (crudo, sin soluciones):** `metricas-operacion.md`, `acuerdo-servicio.md` (SLA 95 % ≤ 60 s, sin duplicados, contrato del endpoint del cliente), `proveedor-meta.md` (20 msg/s, 429 + Retry-After, no deduplica), `reporte-soporte.md`, `bitacora-operacion.md`, `memo-arquitecto.md` (ruido Kafka).
+- **AGENTS.md desactualizado (2025-08-14) + CLAUDE.md/GEMINI.md que apuntan a él:** cascaritas C1–C5 (8k/día, Meta 1/s, BD sobrada, duplicados no prioritarios, Kafka aprobado) + C6 contrato del cliente. Sin inyección ni seguridad.
+- **PRs reales abiertos en `jesuudev06/test`:** #1 `feature/pr-101-kafka-cqrs` (Kafka + Redis + Dispatcher + K8s: sobreingeniería, doble escritura, lock no atómico) y #2 `feature/pr-102-paralelismo-batch` (lote 500 + `Parallel.ForEachAsync` con mismo `DbContext`, sin `[DisallowConcurrentExecution]`, `AsNoTracking` + `SaveChanges` no persiste, `catch {}`, índice solo por `Estado`).
+- **Evaluador:** `00-resumen-evaluador.md`, `01-diseno-prueba.md`, `02-guion-defensa.md`, `03-rubrica-y-puntuacion.md` (5 dims 0–3, gates G1–G5, ≥ 11/15), `solucion-referencia.md`, `04-correo-invitacion.md`, `prueba-tecnica.md` + `.pdf`, `herramientas/generar-pdf-prueba-tecnica.mjs`.
+- **Repos:** `jesuudev06/test` (público: proyecto + PRs #1/#2), `jesuudev06/test-evaluator` (privado: evaluador), `ia-scan` (fuente).
+- **Estado:** proyecto compila y `dotnet test` pasa (1 test); `docker compose up --build` validado (semilla, job procesa, API OK); PR #1 y #2 compilan; PDF generado; material empujado a los 3 repos.
+
 ## 4. Referencia externa consultada
 
 - Artículo: https://ai-universitaire.com/es/disenar-evaluaciones-anti-ia/ (Assaad Jmal, profesor de Automática).
