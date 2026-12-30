@@ -3,7 +3,7 @@
 Variables a reemplazar antes de enviar:
 
 - `{Nombre}`: nombre del aspirante.
-- `{fecha}`: fecha límite de entrega, p. ej. "martes 5 de enero de 2027".
+- `{fecha}`: fecha límite de entrega, p. ej. "lunes 4 de enero de 2027" (la misma que aparece en `prueba-tecnica.pdf`).
 - `{URL_REPO}`: `https://github.com/jesuudev06/test`
 - `{Remitente}`: nombre de quien firma (atracción de talento / líder técnico).
 
@@ -57,9 +57,9 @@ Tiempo y entrega
   Responde este correo con el enlace.
 
 Después de la entrega
-Agendaremos una videollamada de 30 a 45 minutos para que nos cuentes qué
-encontraste, qué decidiste, qué implementaste y sustentes tu veredicto
-sobre los PRs.
+Una vez recibida tu implementación, el equipo la revisará y te citaremos a un
+meet de 30 a 45 minutos para que nos cuentes qué encontraste, qué decidiste,
+qué implementaste y sustentes tu veredicto sobre los PRs.
 
 Repositorio: {URL_REPO}
 
@@ -82,3 +82,4 @@ Interrapidísimo
 - [ ] `{Nombre}`, `{fecha}`, `{URL_REPO}` y `{Remitente}` reemplazados.
 - [ ] El repo `https://github.com/jesuudev06/test` está público y tiene los PRs #1 y #2 abiertos.
 - [ ] Confirmar que la fecha límite son 5 días calendario desde el envío.
+- [ ] La fecha del correo coincide con la del PDF (por defecto: lunes 4 de enero de 2027). Si la cambias, edita `prueba-tecnica.md` y regenera el PDF con `herramientas/generar-pdf-prueba-tecnica.mjs`.

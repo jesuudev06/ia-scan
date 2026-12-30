@@ -65,8 +65,8 @@ urgente.
 
 ## 4. Tiempo y entrega
 
-- Ventana de 5 días calendario. Fecha límite: {fecha} 11:59 p.m. (hora
-  Colombia).
+- Ventana de 5 días calendario. Fecha límite: lunes 4 de enero de 2027,
+  11:59 p.m. (hora Colombia).
 - Sube tu solución a tu cuenta de Git como repositorio público (puedes hacer
   fork del repositorio de la prueba o crear uno nuevo), en una rama con tu
   nombre, con tus commits y `ENTREGA.md` en la raíz. No se aceptan archivos
@@ -74,13 +74,14 @@ urgente.
 
 ## 5. Después de la entrega
 
-Videollamada de 30–45 minutos para sustentar tu diagnóstico, tu
-implementación y tus veredictos sobre los PRs.
+Una vez recibida tu implementación, el equipo la revisará y te citaremos a un
+meet de 30–45 minutos para que sustentes tu diagnóstico, tu implementación y
+tus veredictos sobre los PRs.
 
 ## 6. Preguntas
 
-Si tienes dudas de alcance, responde el correo. Si algún detalle del
-proyecto no está definido, puedes asumirlo y documentarlo en `ENTREGA.md`.
+Si algún detalle del proyecto no está definido, puedes asumirlo y documentarlo
+en `ENTREGA.md`.
 
 ## 7. Qué evaluamos
 
