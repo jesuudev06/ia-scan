@@ -19,7 +19,7 @@ Se evalúa el criterio: diagnóstico basado en evidencia, proporcionalidad (no s
 
 - Proyecto .NET 8 + MySQL 8 + Quartz.NET + Docker Compose (`api`, `worker`, `db`) que **funciona**: la API encola mensajes y el worker los envía a Meta simulado.
 - `contexto/`: métricas crudas, acuerdo de servicio (SLA), contrato del proveedor, reportes de soporte, bitácora y un memo de arquitectura.
-- `AGENTS.md` (432 líneas; + `CLAUDE.md` y `GEMINI.md` que apuntan a él): contexto denso para asistentes de IA —arquitectura, modelo de datos, API, worker, runbook, convenciones, glosario—, **desactualizado a propósito** (revisión ago-2025): sus afirmaciones sobre volumen, límite del proveedor, índices, duplicados, roadmap y escalado se caen al cruzarlas con las métricas, el contrato vigente, el código y la bitácora.
+- `AGENTS.md` (432 líneas; + `CLAUDE.md` y `GEMINI.md` que apuntan a él): contexto denso para asistentes de IA —arquitectura, modelo de datos, API, worker, runbook, convenciones, glosario—, **desactualizado a propósito** (sin fecha): sus afirmaciones sobre volumen, límite del proveedor, índices, duplicados, roadmap y escalado se caen al cruzarlas con las métricas, el contrato vigente, el código y la bitácora.
 - **Dos Pull Requests abiertos y reales** en el repo público:
   - **PR #1:** migración a Kafka + Debezium + CQRS + Redis + Kubernetes (sobreingeniería).
   - **PR #2:** "optimización" con lote de 500, `Parallel.ForEachAsync`, `AsNoTracking`, índice por `Estado` y sin `[DisallowConcurrentExecution]` (dirección correcta, implementación peligrosa).

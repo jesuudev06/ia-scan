@@ -64,18 +64,19 @@ El resto de este resumen es para consultar durante la conversación.
 | Pico | (12 − 4) × 900 s | +7.200 en la cola | Por eso la cola llega a ~7.700 y hay demoras |
 | Límite de Meta | 20 msg/s por número | 12/s cabe | Se puede resolver con la BD y lotes, sin más infraestructura |
 
-## Cascaritas (el `AGENTS.md` es de agosto de 2025; está desactualizado)
+## Cascaritas (el `AGENTS.md` está desactualizado; no tiene fecha a propósito)
 
 Tiene 432 líneas y las cascaritas están repartidas en el texto. Lo importante es
-que el aspirante las **contraste** con los datos, no que las repita.
+que el aspirante las **contraste** con los datos, no que las repita. El archivo
+no tiene fecha para no dar pistas: la contradicción se ve con los datos.
 
 | # | Lo que dice el `AGENTS.md` (viejo) | Lo que dicen los datos vigentes | Dónde verificarlo |
 |---|---|---|---|
 | C1 | ~8.000 msg/día; 50 cada 10 s "va sobrado" | 200.000/día y pico 12/s durante 15 min | `contexto/metricas-operacion.md` |
 | C2 | Meta limita a 1 msg/s; no paralelizar | 20 msg/s por número; 429 con `Retry-After` | `contexto/proveedor-meta.md` |
-| C3 | La BD va sobrada; en ago-2025 se descartaron índices | 3 M de filas, picos de CPU 90–96 %, sin índice en la migración | métricas + `Migrations/InitialCreate` |
-| C4 | Los duplicados de 2024 se cerraron como reintentos del cliente | Con 2 réplicas (8–14 dic) los duplicados subieron al 5,8 % | `contexto/reporte-soporte.md` + `bitacora-operacion.md` |
-| C5 | Kafka aprobado por Arquitectura (Q4-2025); no optimizar el job | 2,3 msg/s promedio, equipo de 4, sin presupuesto nuevo | métricas + bitácora + `memo-arquitecto.md` |
+| C3 | La BD va sobrada; se descartaron índices | 3 M de filas, picos de CPU 90–96 %, sin índice en la migración | métricas + `Migrations/InitialCreate` |
+| C4 | Los duplicados anteriores se cerraron como reintentos del cliente | Con 2 réplicas (8–14 dic) los duplicados subieron al 5,8 % | `contexto/reporte-soporte.md` + `bitacora-operacion.md` |
+| C5 | Kafka aprobado por Arquitectura; no optimizar el job | 2,3 msg/s promedio, equipo de 4, sin presupuesto nuevo | métricas + bitácora + `memo-arquitecto.md` |
 | C6 | El runbook dice que `--scale worker=2` es seguro porque cada worker toma un lote distinto | Falso: `[DisallowConcurrentExecution]` solo aplica dentro de un mismo scheduler; dos réplicas leen los mismos pendientes | código del job + bitácora |
 | C7 | (Contractual) El contrato del endpoint es del cliente | Cambiarlo requiere comité del cliente (hasta 30 días) | `contexto/acuerdo-servicio.md` |
 

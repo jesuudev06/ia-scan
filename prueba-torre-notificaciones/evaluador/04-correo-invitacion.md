@@ -50,7 +50,8 @@ Si algún detalle del proyecto no está definido, puedes asumirlo y dejarlo docu
 
 ¡Muchos éxitos! Esperamos conocer tu enfoque.
 
-**Equipo de Atracción de Talento**
+**Jesus Araujo**
+Líder Técnico PMO
 Interrapidísimo
 
 ---
@@ -62,5 +63,5 @@ Interrapidísimo
 - [ ] `prueba-tecnica.pdf` adjunto al correo.
 - [ ] Fecha límite del correo igual a la del PDF (por defecto: lunes 4 de enero de 2027). Si cambia, editar `prueba-tecnica.md` y regenerar el PDF con `herramientas/generar-pdf-prueba-tecnica.mjs`.
 - [ ] El repo `https://github.com/jesuudev06/test` está público y tiene los PRs #1 y #2 abiertos.
-- [ ] Si quieres, agrega tu nombre a la firma antes de "Equipo de Atracción de Talento".
+- [ ] Firma incluida: Jesus Araujo · Líder Técnico PMO · Interrapidísimo.
 - [ ] Si copias desde el HTML (`04-correo-invitacion.html`), verifica que las negritas, listas y el enlace se conserven.
