@@ -9,7 +9,8 @@ Material **solo para evaluadores** de la prueba técnica senior .NET. No compart
 | `02-guion-defensa.md` | Guion de la llamada de sustentación (30–45 min): preguntas, twist, cierre |
 | `03-rubrica-y-puntuacion.md` | Rúbrica 0–3, checklists y hoja de puntuación |
 | `solucion-referencia.md` | Explicación detallada, solución de referencia y análisis de los PRs |
-| `04-correo-invitacion.md` | Correo de invitación (asunto + cuerpo + checklist) |
+| `04-correo-invitacion.md` | Correo de invitación (asunto + cuerpo en markdown + checklist) |
+| `04-correo-invitacion.html` | Versión HTML del correo con estilos, lista para copiar y pegar en el cliente de correo |
 | `prueba-tecnica.md` | Fuente del documento de la prueba |
 | `prueba-tecnica.pdf` | PDF para adjuntar al correo (solo vive en el repo del evaluador; no va en `test`) |
 | `herramientas/generar-pdf-prueba-tecnica.mjs` | Genera `evaluador/prueba-tecnica.pdf` desde `prueba-tecnica.md` (markdown → HTML con estilos → PDF con Edge/Chrome headless) |
