@@ -25,13 +25,14 @@ Para tener a mano durante la llamada de 30–45 min.
 | Pico | llegan 12/s y salen 4/s → 8/s × 900 s | +7.200 en la cola |
 | ¿Kafka? | promedio 2,3/s; pico 12/s; Meta 20/s; equipo de 4; sin presupuesto | **No se justifica** |
 
-## Cascaritas del `AGENTS.md` (desactualizado: 2025-08-14)
+## Cascaritas (`AGENTS.md` ~280 líneas, desactualizado: 2025-08-14)
 
 - [ ] Dice ~8.000 msg/día y que 50 cada 10 s “va sobrado” → métricas: 200.000/día y pico 12/s.
 - [ ] Dice que Meta limita a 1 msg/s y que no se paralelice → `proveedor-meta.md`: 20 msg/s.
-- [ ] Dice que la BD “va sobrada” y que no toca revisar el esquema → CPU con picos de 90–96 %, 3 M de filas, código sin índice.
+- [ ] Dice que la BD “va sobrada” y que no toca revisar el esquema (decisión de ago-2025) → CPU con picos de 90–96 %, 3 M de filas, código sin índice.
 - [ ] Dice que los duplicados no son prioridad → reporte de soporte + bitácora (2 réplicas, 8–14 dic).
-- [ ] Empuja Kafka “aprobado por Arquitectura” → memo sin números; contradice volumen, costo y tamaño del equipo.
+- [ ] Empuja Kafka “aprobado por Arquitectura” (Q4-2025) → memo sin números; contradice volumen, costo y tamaño del equipo.
+- [ ] **Runbook:** dice que `docker compose up -d --scale worker=2` es seguro porque cada worker toma un lote distinto → falso: `[DisallowConcurrentExecution]` solo aplica dentro de un mismo scheduler; dos réplicas leen los mismos pendientes → bitácora (duplicados con 2 réplicas).
 - [ ] Contractual: el contrato del endpoint es del cliente y cambiarlo requiere comité (hasta 30 días) → `acuerdo-servicio.md`.
 
 ## Veredicto esperado de los PRs

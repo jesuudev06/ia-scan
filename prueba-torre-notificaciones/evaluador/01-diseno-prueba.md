@@ -19,7 +19,7 @@ Se evalúa el criterio: diagnóstico basado en evidencia, proporcionalidad (no s
 
 - Proyecto .NET 8 + MySQL 8 + Quartz.NET + Docker Compose (`api`, `worker`, `db`) que **funciona**: la API encola mensajes y el worker los envía a Meta simulado.
 - `contexto/`: métricas crudas, acuerdo de servicio (SLA), contrato del proveedor, reportes de soporte, bitácora y un memo de arquitectura.
-- `AGENTS.md` (+ `CLAUDE.md` y `GEMINI.md` que apuntan a él): archivo de contexto para asistentes de IA, **desactualizado a propósito**, con afirmaciones que se caen al cruzarlas con los datos.
+- `AGENTS.md` (~280 líneas; + `CLAUDE.md` y `GEMINI.md` que apuntan a él): contexto denso para asistentes de IA —arquitectura, modelo de datos, API, worker, runbook, convenciones, glosario—, **desactualizado a propósito** (revisión ago-2025): sus afirmaciones sobre volumen, límite del proveedor, índices, duplicados, roadmap y escalado se caen al cruzarlas con las métricas, el contrato vigente, el código y la bitácora.
 - **Dos Pull Requests abiertos y reales** en el repo público:
   - **PR #1:** migración a Kafka + Debezium + CQRS + Redis + Kubernetes (sobreingeniería).
   - **PR #2:** "optimización" con lote de 500, `Parallel.ForEachAsync`, `AsNoTracking`, índice por `Estado` y sin `[DisallowConcurrentExecution]` (dirección correcta, implementación peligrosa).
@@ -35,6 +35,7 @@ Se evalúa el criterio: diagnóstico basado en evidencia, proporcionalidad (no s
 | Sin reclamación segura de filas | Bitácora: 2 réplicas del worker del 8 al 14-dic → duplicados al 5,8 % |
 | Sin idempotencia en el POST | Reporte de soporte: reintento del cliente → mensaje duplicado |
 | Sin reintentos/backoff para fallos y 429 | `catch` marca `Error` y no reintenta; fallos 2–4 %; proveedor con 429 + `Retry-After` |
+| Runbook del `AGENTS.md` recomienda escalar el worker a 2 réplicas "sin riesgo" | `[DisallowConcurrentExecution]` solo evita solapamiento en un scheduler; dos réplicas leen los mismos pendientes → bitácora de duplicados |
 
 ## 5. Valor de cada entrega (para sustentar la evaluación)
 

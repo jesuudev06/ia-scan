@@ -67,6 +67,8 @@ Para el **PR #2 (lote 500 + paralelo)**:
 
 - "Muéstrame el índice que creaste y la migración." (¿es compuesto? ¿está en el repo?)
 - "¿Cómo evitas que dos réplicas del worker tomen el mismo mensaje?" (claim seguro).
+- "El `AGENTS.md` recomienda escalar el worker con `--scale worker=2` porque cada uno tomaría un lote distinto. ¿Es cierto? ¿Qué pasaría?"
+  - *Se espera:* no; `[DisallowConcurrentExecution]` solo aplica por scheduler; las dos réplicas leen los mismos `Pendiente` → duplicados (bitácora); hace falta reclamar filas antes de escalar.
 - "¿Cómo respetas el límite de 20 msg/s de Meta? ¿Qué pasa si llega un 429?"
   - *Se espera:* rate limiting / concurrencia acotada, respetar `Retry-After`.
 - "¿Cuántos mensajes por corrida y cada cuánto? ¿Es configurable? ¿Cómo calculaste esos valores?"

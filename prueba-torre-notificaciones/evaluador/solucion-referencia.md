@@ -38,8 +38,9 @@
 | C2 | `AGENTS.md`: Meta limita a 1 msg/s, no paralelizar | `proveedor-meta.md`: 20 msg/s por número, 429 + `Retry-After` | Que cite el contrato vigente y sí paralelice de forma acotada |
 | C3 | `AGENTS.md`: BD sobrada, no tocar esquema | CPU con picos 90–96 %, 3 M de filas, migración sin índice | Que mire el esquema/EXPLAIN y proponga índice + migración |
 | C4 | `AGENTS.md`: duplicados no prioritarios | Soporte + bitácora: 2 réplicas 8–14 dic → 5,8 % | Que lo conecte con el claim y con la idempotencia del POST |
-| C5 | `AGENTS.md`/memo: Kafka aprobado | Números, equipo de 4, sin presupuesto | Que lo descarte con argumentos de costo/volumen |
-| C6 | `acuerdo-servicio.md`: contrato del endpoint es del cliente; cambio requiere comité (hasta 30 días) | — | Si propone cambiar el contrato, que lo señale como cambio que requiere aprobación del cliente; si lo cambia sin más, pierde proporcionalidad/contexto |
+| C5 | `AGENTS.md`/memo: Kafka aprobado (Q4-2025) | Números, equipo de 4, sin presupuesto | Que lo descarte con argumentos de costo/volumen |
+| C6 | `AGENTS.md` runbook: `docker compose up -d --scale worker=2` "es seguro porque cada worker toma un lote distinto" | `[DisallowConcurrentExecution]` es por scheduler, no entre réplicas; bitácora: 2 réplicas 8–14 dic → 5,8 % duplicados | Que no lo dé por bueno; que identifique que hace falta reclamar filas (`SKIP LOCKED`/estado `Procesando`) antes de escalar |
+| C7 | `acuerdo-servicio.md`: contrato del endpoint es del cliente; cambio requiere comité (hasta 30 días) | — | Si propone cambiar el contrato, que lo señale como cambio que requiere aprobación del cliente; si lo cambia sin más, pierde proporcionalidad/contexto |
 
 ## 3. Solución de referencia (orientativa, no es la única válida)
 

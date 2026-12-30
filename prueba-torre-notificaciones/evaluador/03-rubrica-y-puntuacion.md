@@ -60,7 +60,8 @@ Marca **D** si la detectó (lo menciona en `ENTREGA.md` o en la llamada) y **C**
 | C3 | `AGENTS.md`: BD sobrada / no tocar esquema vs CPU con picos 90–96 % y 3 M de filas | ☐ | ☐ | |
 | C4 | `AGENTS.md`: duplicados no prioritarios vs soporte y bitácora (2 réplicas) | ☐ | ☐ | |
 | C5 | `AGENTS.md`/memo: Kafka aprobado vs números (2,3/s; pico 12/s; equipo 4; sin presupuesto) | ☐ | ☐ | |
-| C6 | Contrato del endpoint es del cliente (cambio requiere comité, hasta 30 días) | ☐ | ☐ | |
+| C6 | `AGENTS.md` runbook: escalar a 2 réplicas del worker “es seguro” vs `[DisallowConcurrentExecution]` solo por scheduler + bitácora de duplicados | ☐ | ☐ | |
+| C7 | Contrato del endpoint es del cliente (cambio requiere comité, hasta 30 días) | ☐ | ☐ | |
 
 ## Checklist PR #1 — Arquitectura de eventos (Kafka + CQRS + Redis + Kubernetes)
 
@@ -140,4 +141,4 @@ Marca **D** si la detectó (lo menciona en `ENTREGA.md` o en la llamada) y **C**
 
 - 
 
-**Cascaritas detectadas:** ____ / 6
+**Cascaritas detectadas:** ____ / 7
