@@ -2,7 +2,7 @@
 // Uso: node generar-pdf-prueba-tecnica.mjs [--html-out ruta.html]
 // Convierte el markdown a HTML con estilos de impresión y lo imprime a PDF con
 // Microsoft Edge o Google Chrome en modo headless (sin dependencias externas).
-// Escribe en evaluador/prueba-tecnica.pdf y en proyecto/prueba-tecnica.pdf
+// Escribe únicamente en evaluador/prueba-tecnica.pdf (no en el proyecto del aspirante)
 
 import { writeFileSync, mkdirSync, readFileSync, existsSync, mkdtempSync, copyFileSync, rmSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
@@ -12,9 +12,7 @@ import { execFileSync } from 'node:child_process';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const evaluadorDir = resolve(__dirname, '..');
-const proyectoDir = resolve(__dirname, '..', '..', 'proyecto');
 mkdirSync(evaluadorDir, { recursive: true });
-mkdirSync(proyectoDir, { recursive: true });
 
 const mdPath = resolve(evaluadorDir, 'prueba-tecnica.md');
 const md = readFileSync(mdPath, 'utf8').replace(/\r\n/g, '\n');
@@ -291,9 +289,7 @@ if (pdf.subarray(0, 4).toString('latin1') !== '%PDF') {
 }
 
 const evaluadorPath = resolve(evaluadorDir, 'prueba-tecnica.pdf');
-const proyectoPath = resolve(proyectoDir, 'prueba-tecnica.pdf');
 writeFileSync(evaluadorPath, pdf);
-writeFileSync(proyectoPath, pdf);
 
 try {
   rmSync(workDir, { recursive: true, force: true });
@@ -303,5 +299,4 @@ try {
 
 console.log(`Navegador: ${browser}`);
 console.log(`Generado: ${evaluadorPath}`);
-console.log(`Generado: ${proyectoPath}`);
 console.log(`${pdf.length} bytes`);
