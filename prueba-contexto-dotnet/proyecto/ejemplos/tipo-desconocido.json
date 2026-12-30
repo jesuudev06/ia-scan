@@ -1,0 +1,9 @@
+{
+  "eventId": "evt_e26f5074-8192-4adb-c3f4-5a6b7c8d9e0f",
+  "type": "template-status",
+  "timestamp": 1797862000000,
+  "payload": {
+    "templateId": "guia_en_reparto_v3",
+    "status": "APPROVED"
+  }
+}

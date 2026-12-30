@@ -1,0 +1,10 @@
+{
+  "eventId": "evt_c04d3e52-6f70-48b9-a1d2-3e4f5a6b7c8d",
+  "type": "message-event",
+  "timestamp": 1797861590000,
+  "messageEvent": {
+    "id": "wamid.HBgMNTczMDAxMjM0NTY3FQIAERgS",
+    "status": "sent",
+    "timestamp": 1797861585000
+  }
+}

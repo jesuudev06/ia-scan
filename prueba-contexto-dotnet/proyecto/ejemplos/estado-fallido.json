@@ -1,0 +1,10 @@
+{
+  "eventId": "evt_d15e4f63-7081-49ca-b2e3-4f5a6b7c8d9e",
+  "type": "message-event",
+  "timestamp": 1797861900000,
+  "messageEvent": {
+    "id": "wamid.HBgMNTczMDAxMjM0NTY3FQIAERgT",
+    "status": "failed",
+    "timestamp": 1797861898000
+  }
+}

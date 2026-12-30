@@ -1,0 +1,11 @@
+{
+  "eventId": "evt_7c1a9e20-3b4d-4f6a-9d21-0a5f3e8b1c01",
+  "type": "message",
+  "timestamp": 1797861600000,
+  "message": {
+    "id": "wamid.HBgMNTczMDAxMjM0NTY3FQIAERgS",
+    "from": "573001234567",
+    "type": "text",
+    "text": "Hola, quiero saber donde esta mi guia G-88410"
+  }
+}
