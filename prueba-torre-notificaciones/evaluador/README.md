@@ -14,6 +14,7 @@ Material **solo para evaluadores** de la prueba técnica senior .NET. No compart
 | `prueba-tecnica.md` | Fuente del documento de la prueba |
 | `prueba-tecnica.pdf` | PDF para adjuntar al correo (solo vive en el repo del evaluador; no va en `test`) |
 | `herramientas/generar-pdf-prueba-tecnica.mjs` | Genera `evaluador/prueba-tecnica.pdf` desde `prueba-tecnica.md` (markdown → HTML con estilos → PDF con Edge/Chrome headless) |
+| `05-validacion-simulacro.md` | Simulacro de resolución completa ("como Miguel"): qué se implementó, qué se verificó con Docker/BD y qué gaps quedaron |
 
 ## Repos
 

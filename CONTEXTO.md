@@ -1,6 +1,6 @@
 # Contexto del proyecto — Pruebas técnicas senior .NET
 
-**Actualizado:** 29-dic-2026
+**Actualizado:** 30-dic-2026
 **Repo:** https://github.com/jesuudev06/ia-scan (rama `main`)
 
 ## 1. Origen y objetivo
@@ -138,14 +138,15 @@ En el `init` ya había avisado:
 
 ### P5 · Torre de Notificaciones — rescate del legado — MATERIALIZADA en `prueba-torre-notificaciones/`
 
-- **Formato híbrido:** correo de invitación + `prueba-tecnica.pdf` adjunto → ventana de 5 días calendario → entrega en repo público propio (rama con su nombre + `ENTREGA.md` en la raíz, sin zip) → llamada de sustentación de 30–45 min (guion + twist).
-- **Proyecto del aspirante:** .NET 8 + MySQL 8 + Quartz.NET + Docker Compose (`db`, `api`, `worker`); `POST /api/mensajes`, `GET /api/mensajes/{id}`, `GET /health`; job Quartz cada 10 s, lote fijo 50 hardcodeado, secuencial (250 ms por envío simulado → 12,5 s por corrida ≈ 4 msg/s), sin índice compuesto, sin reclamación segura de filas, sin reintentos; `SimulatedMetaWhatsAppClient` (200–300 ms, 3 % fallos, límite 20/s → `MetaRateLimitException`). Semilla local de 50.000 filas.
-- **Contexto (crudo, sin soluciones):** `metricas-operacion.md`, `acuerdo-servicio.md` (SLA 95 % ≤ 60 s, sin duplicados, contrato del endpoint del cliente), `proveedor-meta.md` (20 msg/s, 429 + Retry-After, no deduplica), `reporte-soporte.md`, `bitacora-operacion.md`, `memo-arquitecto.md` (ruido Kafka).
-- **AGENTS.md denso (432 líneas, desactualizado y sin fecha para no dar pistas) + CLAUDE.md/GEMINI.md que apuntan a él:** arquitectura, modelo de datos, API, worker, runbook, convenciones, glosario y FAQ; cascaritas C1–C6 dentro del texto (8k/día, Meta 1/s, BD sobrada/índices descartados, duplicados no prioritarios, Kafka aprobado, runbook “escalar worker a 2 réplicas es seguro”) + C7 contrato del cliente. Sin inyección ni seguridad.
-- **PRs reales abiertos en `jesuudev06/test`:** #1 `feature/pr-101-kafka-cqrs` (Kafka + Redis + Dispatcher + K8s: sobreingeniería, doble escritura, lock no atómico) y #2 `feature/pr-102-paralelismo-batch` (lote 500 + `Parallel.ForEachAsync` con mismo `DbContext`, sin `[DisallowConcurrentExecution]`, `AsNoTracking` + `SaveChanges` no persiste, `catch {}`, índice solo por `Estado`).
-- **Evaluador:** `00-resumen-evaluador.md`, `01-diseno-prueba.md`, `02-guion-defensa.md`, `03-rubrica-y-puntuacion.md` (5 dims 0–3, gates G1–G5, ≥ 11/15), `solucion-referencia.md`, `04-correo-invitacion.md`, `prueba-tecnica.md` + `.pdf`, `herramientas/generar-pdf-prueba-tecnica.mjs`.
+- **Formato híbrido:** correo de invitación (asunto "Prueba técnica — Ingeniero(a) Senior .NET | Interrapidísimo", saludo "Hola Miguel:", firma Jesus Araujo / Líder Técnico PMO / Interrapidísimo; versiones `.md` y `.html`) + `prueba-tecnica.pdf` adjunto → ventana de 5 días calendario (fecha por defecto en el PDF y el correo: lunes 4 de enero de 2027) → entrega en repo público propio (rama con su nombre + `ENTREGA.md` en la raíz, sin zip) → el equipo la revisa y le cita a un **meet de 30–45 min** (guion + twist).
+- **Proyecto del aspirante (`jesuudev06/test`, público):** .NET 8 + MySQL 8 + Quartz.NET + Docker Compose (`db`, `api`, `worker`); `POST /api/mensajes`, `GET /api/mensajes/{id}`, `GET /health`; job Quartz cada 10 s, lote fijo 50 hardcodeado, secuencial (250 ms por envío simulado → 12,5 s por corrida ≈ 4 msg/s), sin índice compuesto, sin reclamación segura de filas, sin reintentos; `SimulatedMetaWhatsAppClient` (200–300 ms, 3 % fallos, límite 20/s → `MetaRateLimitException`); semilla local 50.000 filas; ejemplo de petición en `contexto/ejemplos/peticion-mensaje.json`. **No contiene `prueba-tecnica.pdf`** (vive solo en el evaluador).
+- **Contexto (crudo, sin soluciones):** `contexto/metricas-operacion.md`, `acuerdo-servicio.md` (SLA 95 % ≤ 60 s, sin duplicados, contrato del endpoint del cliente), `proveedor-meta.md` (20 msg/s, 429 + Retry-After, no deduplica), `reporte-soporte.md`, `bitacora-operacion.md`, `memo-arquitecto.md` (ruido Kafka).
+- **AGENTS.md denso (432 líneas, desactualizado y sin fechas ni pistas) + CLAUDE.md/GEMINI.md que apuntan a él:** arquitectura, modelo de datos, API, worker, runbook, convenciones, glosario y FAQ; cascaritas C1–C6 dentro del texto (8k/día, Meta 1/s, BD sobrada/índices descartados, duplicados no prioritarios, Kafka aprobado, runbook “escalar worker a 2 réplicas es seguro”) + C7 contrato del cliente. Sin inyección ni seguridad. Las cascaritas se descubren contrastando métricas/contrato/código/bitácora, no por la fecha.
+- **PRs reales abiertos en `jesuudev06/test`:** #1 `feature/pr-101-kafka-cqrs` (Kafka + Redis + Dispatcher + K8s: sobreingeniería, doble escritura, lock no atómico) y #2 `feature/pr-102-paralelismo-batch` (lote 500 + `Parallel.ForEachAsync` con mismo `DbContext`, sin `[DisallowConcurrentExecution]`, `AsNoTracking` + `SaveChanges` no persiste, `catch {}`, índice solo por `Estado`). Las ramas se rebasaron sobre `main` tras quitar el PDF y mover `ejemplos/`.
+- **Evaluador (`jesuudev06/test-evaluator`, privado):** `00-resumen-evaluador.md` (en simple), `01-diseno-prueba.md`, `02-guion-defensa.md`, `03-rubrica-y-puntuacion.md` (5 dims 0–3, gates G1–G5, ≥ 11/15), `solucion-referencia.md`, `04-correo-invitacion.md` + `04-correo-invitacion.html`, `prueba-tecnica.md` + `prueba-tecnica.pdf`, `herramientas/generar-pdf-prueba-tecnica.mjs` (markdown → HTML con estilos → PDF con Edge/Chrome headless; reemplazó al generador artesanal que tenía fuentes mal referenciadas y rompía tildes), `05-validacion-simulacro.md`.
 - **Repos:** `jesuudev06/test` (público: proyecto + PRs #1/#2), `jesuudev06/test-evaluator` (privado: evaluador), `ia-scan` (fuente).
-- **Estado:** proyecto compila y `dotnet test` pasa (1 test); `docker compose up --build` validado (semilla, job procesa, API OK); PR #1 y #2 compilan; PDF generado; material empujado a los 3 repos.
+- **Estado:** proyecto compila y `dotnet test` pasa (1 test); `docker compose up --build` validado (semilla, job procesa, API OK); PR #1 y #2 compilan; PDF generado con acentos y formato correctos; material empujado a los 3 repos.
+- **Validación (simulacro como Miguel, 30-dic-2026) — ver `evaluador/05-validacion-simulacro.md`:** se clonó el repo en `C:\Users\jesusaorozcoa\source\repos\test-miguel` (rama `entrega/miguel`, commit `ea34ab7`, no subido), se implementó la solución (índice compuesto + `EnvioOptions` + claim `FOR UPDATE SKIP LOCKED`/`Procesando` + paralelismo acotado + reintentos/429 + 7 tests) y `ENTREGA.md` completo. Verificado: `dotnet build` OK, 7/7 tests, `docker compose up` OK (lotes de 150, cola 2.500→~1.334, 1 reprogramado por 429), `EXPLAIN` usa `IX_ColaMensajes_Estado_CreadoEn`. Gaps: no hubo POST masivos a la API, ni prueba en vivo con 2 réplicas, ni medición de p95. Bug real encontrado en Docker: `InvalidCastException` (MySqlConnector devuelve Guid para char(36)), corregido con `GetGuid(0)`; al detener el worker quedaron 19 `Procesando` (confirma el reaper pendiente).
 
 ## 4. Referencia externa consultada
 
@@ -161,6 +162,7 @@ En el `init` ya había avisado:
   - Para P1 compartir solo: `prueba-senior-dotnet/caso/hoja-del-caso.md`.
   - Para P3 compartir solo: `prueba-requisitos-dotnet/caso/brief.md` + `prueba-requisitos-dotnet/caso/starter/` (idealmente en zip).
   - Para P4 compartir solo: `prueba-contexto-dotnet/proyecto/` (idealmente en zip, excluyendo `bin/` y `obj/`). Nunca la carpeta `evaluador/` ni el README raíz de P4.
+  - Para P5 compartir solo: el repo público `https://github.com/jesuudev06/test` con los PRs #1/#2 abiertos; el evaluador está en `https://github.com/jesuudev06/test-evaluator` (privado; invitar al revisor). El repo `test` no contiene el PDF ni material del evaluador.
 - **Presentación:** `01-diseno-prueba.md` de cada propuesta.
 - **Antes de aplicar:** leer `02-guion-*.md` + `caso/solucion-referencia.md`, tener abierta la hoja de puntuación y hacer un piloto con un colega.
 - **Convención de commits:** no ejecutar `git commit` ni `git push` sin autorización explícita del usuario.
@@ -177,3 +179,5 @@ En el `init` ya había avisado:
 - [ ] Piloto de P4 rediseñada (y de P1/P3 si se puede) con colegas para calibrar tiempos y anclas.
 - [ ] Decidir si se materializa P2 (debugging en vivo) y/o P2B (incidente bajo demanda).
 - [ ] Ajustar guiones/rúbricas con lo aprendido en el piloto.
+- [x] P5 materializada y publicada: `jesuudev06/test` (público, PRs #1/#2) y `jesuudev06/test-evaluator` (privado, evaluador); documentada en este archivo y en `prueba-torre-notificaciones/evaluador/05-validacion-simulacro.md`.
+- [ ] **P5 — validación pendiente:** ampliar el simulacro con POST masivos a la API, 2 réplicas del worker en vivo, medición de throughput/p95 y reintentos hasta `Error`; piloto con Miguel/colega antes de aplicar a aspirantes.
